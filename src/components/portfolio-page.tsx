@@ -539,15 +539,6 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
             })}
           </p>
         ))}
-
-        <p>
-          {'Email him at '.split(/(\s+)/).filter(Boolean).map((token, i) =>
-            /^\s+$/.test(token)
-              ? <Fragment key={`c-${i}`}>{token}</Fragment>
-              : <span key={`c-${i}`} className="fade-item">{token}</span>
-          )}
-          <span className="fade-item"><EmailCopy email={contactEmail} suffix="." /></span>
-        </p>
       </main>
 
       {hoverState?.kind === 'preview' ? (
