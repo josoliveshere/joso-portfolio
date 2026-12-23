@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `${page.heading} | Jordan Sowunmi`,
     description: page.intro || 'Writing by Jordan Sowunmi.',
-    alternates: { canonical: '/thoughts' }
+    alternates: { canonical: '/unreasonable-amounts' }
   };
 }
 
@@ -31,7 +31,7 @@ export default async function ThoughtsPage() {
         <ul>
           {page.posts.map((post) => (
             <li key={post.slug}>
-              <Link href={`/thoughts/${post.slug}`}>
+              <Link href={`/unreasonable-amounts/${post.slug}`}>
                 <span className="post-date">{formatPostDate(post.publishedAt)}</span>
                 <span className="thoughts-item">
                   <span className="thoughts-title">{post.title}</span>

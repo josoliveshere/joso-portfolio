@@ -1410,3 +1410,18 @@ body {
   .post-body { margin-top: 40px; }
   .post-body blockquote { font-size: 21px; }
 }
+
+/* Homepage menu with the extra section link: keep every item on one line. */
+.top-nav-inner--long { white-space: nowrap; max-width: none; width: auto; }
+@media (max-width: 1010px) {
+  .top-nav-inner--long { width: 100%; letter-spacing: 0.12em; gap: 10px; }
+}
+@media (max-width: 860px) {
+  .top-nav-inner--long { font-size: 10px; letter-spacing: 0.08em; gap: 8px; padding: 0 24px; }
+}
+@media (max-width: 480px) {
+  .top-nav-inner--long { font-size: 9px; gap: 6px; padding: 0 8px; }
+}
+@media (max-width: 380px) {
+  .top-nav-inner--long { letter-spacing: 0.03em; gap: 5px; padding: 0 4px; }
+}

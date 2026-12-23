@@ -84,7 +84,7 @@ const components: PortableTextComponents = {
   }
 };
 
-/** The post itself. Shared by /thoughts/[slug] and the Preview tab in the Studio. */
+/** The post itself. Shared by /unreasonable-amounts/[slug] and the Preview tab in the Studio. */
 export function PostArticle({ post }: { post: Post }) {
   const date = formatPostDate(post.publishedAt);
 

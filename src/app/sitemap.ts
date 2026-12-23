@@ -21,9 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...(thoughts
       ? [
-          { url: `${SITE_URL}/thoughts`, changeFrequency: 'weekly' as const, priority: 0.7 },
+          { url: `${SITE_URL}/unreasonable-amounts`, changeFrequency: 'weekly' as const, priority: 0.7 },
           ...thoughts.posts.map((post) => ({
-            url: `${SITE_URL}/thoughts/${post.slug}`,
+            url: `${SITE_URL}/unreasonable-amounts/${post.slug}`,
             changeFrequency: 'monthly' as const,
             priority: 0.6
           }))

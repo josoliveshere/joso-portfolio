@@ -22,7 +22,7 @@ export async function getThoughtsPage(): Promise<ThoughtsPageData | null> {
 
     if (result?.isLive !== true) return null;
     return {
-      heading: result.heading?.trim() || 'Thoughts',
+      heading: result.heading?.trim() || 'Unreasonable Amounts',
       intro: result.intro?.trim() || undefined,
       posts: result.posts ?? []
     };

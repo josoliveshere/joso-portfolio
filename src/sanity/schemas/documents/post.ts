@@ -51,7 +51,7 @@ export default defineType({
     defineField({
       name: 'slug',
       title: 'Web Address',
-      description: 'Press Generate. The post will live at /thoughts/this-address.',
+      description: 'Press Generate. The post will live at /unreasonable-amounts/this-address.',
       type: 'slug',
       options: { source: 'title', maxLength: 96 },
       validation: (Rule) => Rule.required()

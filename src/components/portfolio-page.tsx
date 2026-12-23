@@ -23,7 +23,7 @@ interface PortfolioPageProps {
   content: PortfolioContent;
   cvData?: CvContentData;
   speakingData?: SpeakingContentData;
-  /** Menu label for /thoughts. Undefined while the section is hidden. */
+  /** Menu label for /unreasonable-amounts. Undefined while the section is hidden. */
   thoughtsLabel?: string;
 }
 
@@ -420,7 +420,7 @@ export function PortfolioPage({ content, cvData, speakingData, thoughtsLabel }: 
       <div className="gradient-bottom" />
 
       <nav className="top-nav">
-        <div className="top-nav-inner">
+        <div className={`top-nav-inner ${thoughtsLabel ? 'top-nav-inner--long' : ''}`}>
           <Link href="/" className="nav-panel-link">Jordan Sowunmi</Link>
           <span className="separator" />
           <button className="nav-panel-link" onClick={() => setActivePanel('cv')}>CV</button>
@@ -429,7 +429,7 @@ export function PortfolioPage({ content, cvData, speakingData, thoughtsLabel }: 
           {thoughtsLabel ? (
             <>
               <span className="separator" />
-              <Link href="/thoughts" className="nav-panel-link">{thoughtsLabel}</Link>
+              <Link href="/unreasonable-amounts" className="nav-panel-link">{thoughtsLabel}</Link>
             </>
           ) : null}
           <span className="separator desktop-only" />

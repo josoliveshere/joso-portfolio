@@ -2,14 +2,14 @@ import { defineField, defineType } from 'sanity';
 
 export default defineType({
   name: 'thoughtsPage',
-  title: 'Thoughts Page',
+  title: 'Unreasonable Amounts',
   type: 'document',
   fields: [
     defineField({
       name: 'isLive',
       title: 'Show this section on the site',
       description:
-        'Off: /thoughts and every post stay hidden, even posts you have published. On (then Publish): the section, its posts and the homepage menu link go live within a couple of minutes.',
+        'Off: /unreasonable-amounts and every post stay hidden, even posts you have published. On (then Publish): the section, its posts and the homepage menu link go live within a couple of minutes.',
       type: 'boolean',
       initialValue: false
     }),
@@ -18,7 +18,7 @@ export default defineType({
       title: 'Section Name',
       description: 'Used as the page heading and the menu link.',
       type: 'string',
-      initialValue: 'Thoughts'
+      initialValue: 'Unreasonable Amounts'
     }),
     defineField({
       name: 'intro',
@@ -29,6 +29,6 @@ export default defineType({
     })
   ],
   preview: {
-    prepare: () => ({ title: 'Thoughts Page' })
+    prepare: () => ({ title: 'Unreasonable Amounts' })
   }
 });
