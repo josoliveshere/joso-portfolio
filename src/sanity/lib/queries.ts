@@ -92,3 +92,20 @@ export const speakingPageQuery = defineQuery(`
     entries[]{ year, role, "title": eventTitle, venue }
   }
 `);
+
+export const thoughtsPageQuery = defineQuery(`
+  *[_type == "thoughtsPage"][0]{
+    isLive,
+    heading,
+    intro,
+    "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _createdAt desc) {
+      title, "slug": slug.current, publishedAt, dek
+    }
+  }
+`);
+
+export const postQuery = defineQuery(`
+  *[_type == "post" && slug.current == $slug][0]{
+    title, "slug": slug.current, publishedAt, dek, cover, body
+  }
+`);

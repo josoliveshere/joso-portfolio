@@ -23,6 +23,8 @@ interface PortfolioPageProps {
   content: PortfolioContent;
   cvData?: CvContentData;
   speakingData?: SpeakingContentData;
+  /** Menu label for /thoughts. Undefined while the section is hidden. */
+  thoughtsLabel?: string;
 }
 
 interface HoverPreviewState {
@@ -238,7 +240,7 @@ function EmailCopy({ email, className = '', suffix = '' }: { email: string; clas
   );
 }
 
-export function PortfolioPage({ content, cvData, speakingData }: PortfolioPageProps) {
+export function PortfolioPage({ content, cvData, speakingData, thoughtsLabel }: PortfolioPageProps) {
   const contactEmail = content.contactEmail || DEFAULT_CONTACT_EMAIL;
   const [hoverState, setHoverState] = useState<HoverState>(null);
   const [activeCaseStudy, setActiveCaseStudy] = useState<string | null>(null);
@@ -424,6 +426,12 @@ export function PortfolioPage({ content, cvData, speakingData }: PortfolioPagePr
           <button className="nav-panel-link" onClick={() => setActivePanel('cv')}>CV</button>
           <span className="separator" />
           <button className="nav-panel-link" onClick={() => setActivePanel('speaking')}>Speaking</button>
+          {thoughtsLabel ? (
+            <>
+              <span className="separator" />
+              <Link href="/thoughts" className="nav-panel-link">{thoughtsLabel}</Link>
+            </>
+          ) : null}
           <span className="separator desktop-only" />
           <EmailCopy email={contactEmail.toUpperCase()} className="desktop-only" />
         </div>

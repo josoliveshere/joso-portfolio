@@ -1,5 +1,7 @@
 import { definePlugin, type DocumentDefinition } from 'sanity';
-import { type StructureResolver } from 'sanity/structure';
+import { type DefaultDocumentNodeResolver, type StructureResolver } from 'sanity/structure';
+
+import { PostPreview } from '@/sanity/components/post-preview';
 
 export const singletonPlugin = definePlugin((types: string[]) => {
   return {
@@ -41,3 +43,12 @@ export const pageStructure = (typeDefArray: DocumentDefinition[]): StructureReso
       .items([...singletonItems, S.divider(), ...defaultListItems]);
   };
 };
+
+/** Posts get a Preview tab next to the editor. Everything else keeps the plain editor. */
+export const defaultDocumentNode: DefaultDocumentNodeResolver = (S, { schemaType }) =>
+  schemaType === 'post'
+    ? S.document().views([
+        S.view.form().title('Write'),
+        S.view.component(PostPreview).id('preview').title('Preview')
+      ])
+    : S.document();

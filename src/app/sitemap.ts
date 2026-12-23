@@ -4,9 +4,10 @@ import { isLockedSlug } from '@/lib/locked-pages';
 import { getCaseStudySlugs } from '@/lib/portfolio-utils';
 import { SITE_URL } from '@/lib/site';
 import { getPortfolioContent } from '@/sanity/lib';
+import { getThoughtsPage } from '@/sanity/lib/thoughts-content';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const content = await getPortfolioContent();
+  const [content, thoughts] = await Promise.all([getPortfolioContent(), getThoughtsPage()]);
   const slugs = getCaseStudySlugs(content).filter((slug) => !isLockedSlug(slug));
 
   return [
@@ -17,6 +18,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/work/${slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.8
-    }))
+    })),
+    ...(thoughts
+      ? [
+          { url: `${SITE_URL}/thoughts`, changeFrequency: 'weekly' as const, priority: 0.7 },
+          ...thoughts.posts.map((post) => ({
+            url: `${SITE_URL}/thoughts/${post.slug}`,
+            changeFrequency: 'monthly' as const,
+            priority: 0.6
+          }))
+        ]
+      : [])
   ];
 }

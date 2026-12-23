@@ -13,7 +13,7 @@ import { getPortfolioContent } from '@/sanity/lib/portfolio-content';
  *   ≤ 600px  reduce font-size and letter-spacing to fit
  *   ≤ 390px  reduce further for the smallest phones
  */
-export async function PageNav() {
+export async function PageNav({ backHref = '/' }: { backHref?: string } = {}) {
   const content = await getPortfolioContent();
   const contactEmail = content.contactEmail || DEFAULT_CONTACT_EMAIL;
 
@@ -136,7 +136,7 @@ export async function PageNav() {
         <div className="page-nav-inner">
 
           {/* Left: back link */}
-          <Link href="/" className="page-nav-back">
+          <Link href={backHref} className="page-nav-back">
             &larr;&nbsp;Back
           </Link>
 
