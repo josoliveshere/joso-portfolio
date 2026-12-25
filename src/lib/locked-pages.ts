@@ -1,13 +1,13 @@
 // Case studies that sit behind a password. Their content is stripped from the
 // homepage payload, their logos link straight to /work/<slug>, and
 // src/middleware.ts asks for a password before serving those pages.
-// To unlock a page for everyone, remove its slug here and redeploy.
-export const LOCKED_SLUGS = ['golden-globes', 'dick-clark-productions'] as const;
+// No pages are locked right now. To lock one, add its slug here and redeploy.
+export const LOCKED_SLUGS: readonly string[] = [];
 
 export const UNLOCK_COOKIE = 'jp_unlock';
 
 export function isLockedSlug(slug: string): boolean {
-  return (LOCKED_SLUGS as readonly string[]).includes(slug.toLowerCase());
+  return LOCKED_SLUGS.includes(slug.toLowerCase());
 }
 
 export function lockedSlugFromPath(pathname: string): string | null {
